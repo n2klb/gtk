@@ -62,6 +62,12 @@ Requires:       pkgconfig
 %description devel
 Headers and development files for GTK+ 3.
 
+%package demos
+Summary:        Demo applications for GTK+ 3
+Requires:       %{name} = %{version}-%{release}
+%description demos
+The gtk3-demo, gtk3-icon-browser and gtk3-widget-factory demos.
+
 %prep
 %autosetup -n %{name}-%{version}/upstream
 
@@ -73,7 +79,7 @@ Headers and development files for GTK+ 3.
   -Dgtk_doc=false \
   -Dman=false \
   -Dtests=false \
-  -Ddemos=false \
+  -Ddemos=true \
   -Dbroadway_backend=false \
   -Dwayland_backend=true \
   -Dx11_backend=false \
@@ -156,3 +162,17 @@ fi
 %{_datadir}/gettext/its/gtkbuilder.its
 %{_datadir}/gettext/its/gtkbuilder.loc
 
+%files demos
+%{_bindir}/gtk3-demo
+%{_bindir}/gtk3-demo-application
+%{_bindir}/gtk3-icon-browser
+%{_bindir}/gtk3-widget-factory
+
+%{_datadir}/applications/gtk3-demo.desktop
+%{_datadir}/applications/gtk3-icon-browser.desktop
+%{_datadir}/applications/gtk3-widget-factory.desktop
+
+%{_datadir}/icons/hicolor/*/apps/gtk3-demo.png
+%{_datadir}/icons/hicolor/*/apps/gtk3-demo-symbolic.symbolic.png
+%{_datadir}/icons/hicolor/*/apps/gtk3-widget-factory.png
+%{_datadir}/icons/hicolor/*/apps/gtk3-widget-factory-symbolic.symbolic.png
